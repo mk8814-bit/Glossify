@@ -1,0 +1,36 @@
+#!/usr/bin/env php
+<?php
+// artisan - CLI Helper for Glossify
+declare(strict_types=1);
+
+$command = $argv[1] ?? 'serve';
+
+if (str_starts_with($command, 'ser')) { // handles 'serve', 'ser'
+    $host = '127.0.0.1';
+    $port = 8000;
+
+    for ($i = 2; $i < count($argv); $i++) {
+        if (str_starts_with($argv[$i], '--port=')) {
+            $port = (int)substr($argv[$i], 7);
+        } elseif (str_starts_with($argv[$i], '--host=')) {
+            $host = substr($argv[$i], 7);
+        }
+    }
+
+    echo "\n=======================================================\n";
+    echo "  🚗 GLOSSIFY Auto Coating & Queue Management System\n";
+    echo "=======================================================\n";
+    echo "  [✓] Development Server berjalan di:\n";
+    echo "  --> http://{$host}:{$port}\n";
+    echo "  --> http://localhost:{$port}\n\n";
+    echo "  Buka link di atas pada browser Anda.\n";
+    echo "  Tekan Ctrl+C untuk menghentikan server.\n";
+    echo "=======================================================\n\n";
+
+    passthru(PHP_BINARY . " -S {$host}:{$port}");
+} else {
+    echo "Perintah tidak dikenali. Gunakan:\n";
+    echo "  php artisan serve\n";
+    echo "  atau\n";
+    echo "  php -S localhost:8000\n";
+}
